@@ -11,30 +11,21 @@
 <body>
 <div id="root"></div>
 <script>
-// One page, several images:
 // CreateDui("https://<user>.github.io/<repo>/tab/index?image=<name>", w, h)
 var image = new URLSearchParams(location.search).get('image') || 'tab';
 var root = document.getElementById('root');
 
 var parts = {
-  // sidebar tab selected: rounded pill + white indicator (240x38)
+  // sidebar tab selected: dark semi-transparent fill + white indicator (240x38)
   'tab': function () {
-    root.style.cssText = 'width:240px;height:38px;border-radius:9px;background:#1b1b27;border:1px solid #2c2c3e;position:relative;';
+    root.style.cssText = 'width:240px;height:38px;border-radius:9px;background:rgba(23,23,36,0.62);border:1px solid rgba(255,255,255,0.07);position:relative;';
     var pill = document.createElement('div');
     pill.style.cssText = 'position:absolute;left:6px;top:50%;transform:translateY(-50%);width:5px;height:22px;border-radius:3px;background:#ffffff;';
     root.appendChild(pill);
   },
-  // sidebar tab hover / idle bg (240x38)
+  // sidebar tab hover (240x38)
   'tab-hover': function () {
-    root.style.cssText = 'width:240px;height:38px;border-radius:9px;background:#1b1b27;border:1px solid #2c2c3e;';
-  },
-  // subtab bar background (764x54)
-  'sub-bar': function () {
-    root.style.cssText = 'width:764px;height:54px;border-radius:12px;background:#11111a;border:1px solid #232333;';
-  },
-  // subtab active pill (248x42)
-  'sub-on': function () {
-    root.style.cssText = 'width:248px;height:42px;border-radius:9px;background:#212132;border:1px solid #34344b;';
+    root.style.cssText = 'width:240px;height:38px;border-radius:9px;background:rgba(23,23,36,0.40);border:1px solid rgba(255,255,255,0.04);';
   }
 };
 
